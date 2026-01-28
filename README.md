@@ -7,55 +7,57 @@
   ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
   ![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
 
-  **A full-stack vacation rental marketplace inspired by Airbnb.**
+  **A full-stack AirBnB-inspired vacation rental marketplace.**
+  
+  Allows users to browse unique listings, view detailed property information, and share their experiences through reviews.
+
 </div>
 
 ---
 
 ## 📖 Overview
 
-**Wanderlust** is a robust web application tailored for the travel and hospitality sector. It allows users to browse unique listings, view detailed property information, and engage with the community through reviews. Built with a focus on seamless user experience (UX) and clean code architecture.
+**Wanderlust** is a robust web application tailored for the travel and hospitality sector. Built with the **MEN stack** (MongoDB, Express.js, Node.js) and using **EJS** for server-side rendering, it offers a seamless experience for managing property listings and reviews.
 
-### ✨ Key Features
+## ✨ Key Features
 
-*   **Listings Management (CRUD):** Complete lifecycle management for property listings. Users can create, read, update, and delete listings.
-*   **Interactive Review System:** Users can post ratings and reviews for properties. Includes cascading deletion logic (deleting a listing removes its reviews).
-*   **Data Validation:** Robust server-side validation using **Joi** to ensure data integrity and security.
-*   **MVC Architecture:** Organized codebase following Model-View-Controller patterns for scalability.
-*   **Responsive Design:** Styled with **Bootstrap** to ensure full responsiveness across mobile, tablet, and desktop devices.
-*   **Error Handling:** Custom middleware and error wrappers to manage asynchronous errors gracefully.
+*   **🏡 Listings Management:** Create, Read, Update, and Delete (CRUD) property listings with ease.
+*   **🌟 Review System:** Users can add reviews and ratings to properties. Reviews are deleted automatically when a listing is removed.
+*   **🛡️ Data Validation:** Secure server-side validation using **Joi** to ensure data integrity.
+*   **📐 MVC Architecture:** Structured using the Model-View-Controller pattern for maintainability and scalability.
+*   **🎨 Responsive Design:** Fully responsive UI built with **Bootstrap 5**, ensuring compatibility across devices.
+*   **⚠️ Error Handling:** Comprehensive error handling with custom middleware and ExpressError wrappers.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Component | Technology | Description |
+| Category | Technology | Description |
 | :--- | :--- | :--- |
-| **Backend** | Node.js & Express.js | Server-side logic and RESTful API routing. |
-| **Database** | MongoDB | NoSQL database for flexible data storage. |
-| **ODM** | Mongoose | Object Data Modeling for cleaner MongoDB interactions. |
-| **Templating** | EJS (Embedded JS) | Dynamic HTML rendering with `ejs-mate` for layouts. |
-| **Styling** | Bootstrap 5 | Frontend framework for rapid, responsive UI development. |
-| **Validation** | Joi | Schema description logic and server-side data validation. |
+| **Backend** | [Node.js](https://nodejs.org/) | JavaScript runtime environment. |
+| **Framework** | [Express.js](https://expressjs.com/) | Web framework for Node.js. |
+| **Database** | [MongoDB](https://www.mongodb.com/) | NoSQL database for storing listings and reviews. |
+| **ODM** | [Mongoose](https://mongoosejs.com/) | MongoDB object modeling for Node.js. |
+| **Templating** | [EJS](https://ejs.co/) | Embedded JavaScript templating for dynamic HTML. |
+| **Styling** | [Bootstrap 5](https://getbootstrap.com/) | CSS framework for responsive design. |
 
 ---
 
 ## 🚀 Getting Started
 
-Follow these instructions to set up the project on your local machine.
+Follow these steps to set up the project locally.
 
 ### Prerequisites
 
-Ensure you have the following installed:
-*   [Node.js](https://nodejs.org/) (v14 or higher)
-*   [MongoDB](https://www.mongodb.com/) (running locally or a cloud URI)
+*   **Node.js** (v14 or higher)
+*   **MongoDB** (Local instance or Atlas URI)
 
 ### Installation
 
 1.  **Clone the repository**
     ```bash
-    git clone <your-repo-url>
-    cd MajorProject
+    git clone https://github.com/yourusername/wanderlust.git
+    cd wanderlust
     ```
 
 2.  **Install dependencies**
@@ -63,22 +65,20 @@ Ensure you have the following installed:
     npm install
     ```
 
-3.  **Database Configuration**
-    The application connects to a local MongoDB instance by default (`mongodb://127.0.0.1:27017/wanderlust`). Ensure your local MongoDB server is running.
+3.  **Database Setup**
+    *   Ensure MongoDB is running locally on `mongodb://127.0.0.1:27017/wanderlust`.
+    *   (Optional) Seed the database with sample data:
+        ```bash
+        node init/index.js
+        ```
+        > **Note:** This will clear existing data and insert sample listings.
 
-4.  **Seed the Database** (Optional but recommended)
-    Initialize the database with sample data:
-    ```bash
-    node init/index.js
-    ```
-    *This script clears existing data and adds sample listings.*
-
-5.  **Start the Application**
+4.  **Start the Server**
     ```bash
     node app.js
     ```
 
-6.  **Access the App**
+5.  **Visit the App**
     Open your browser and navigate to:
     `http://localhost:8080/listings`
 
@@ -86,44 +86,40 @@ Ensure you have the following installed:
 
 ## 📂 Project Structure
 
-```bash
-MajorProject/
-├── init/               # Database initialization scripts
-│   ├── data.js         # Sample listing data
-│   └── index.js        # Seeding logic
+```text
+Wanderlust/
+├── init/               # Database seeding scripts
 ├── models/             # Mongoose schemas (Listing, Review)
-├── public/             # Static assets (CSS, JS, Images)
-├── routes/             # (Planned) Express route definitions
-├── utils/              # Helper utilities (Error classes, Async wrappers)
-├── views/              # EJS templates
-│   ├── layouts/        # Boilerplate layouts
-│   ├── listings/       # Listing-related views
-│   └── includes/       # Partials (Footer, Navbar)
+├── public/             # Static assets (CSS, Images)
+├── routes/             # Express routes (listings, reviews)
+├── utils/              # Utilities (ExpressError, wrapAsync)
+├── views/              # EJS templates and layouts
 ├── app.js              # Main application entry point
 ├── package.json        # Project metadata and dependencies
-└── README.md           # Documentation
+└── .gitignore          # Git ignored files
 ```
 
 ---
 
-## 🔮 Future Roadmap
+## 🔮 Roadmap
 
-*   **User Authentication:** Implement secure login/signup using Passport.js.
-*   **Map Integration:** Add Mapbox APIs to show property locations on an interactive map.
-*   **Image Uploads:** Integrate Cloudinary or AWS S3 for direct image uploads instead of URL strings.
-*   **Bookings:** Add functionality for users to reserve dates.
+*   [ ] **User Authentication:** Sign up/Login functionality using Passport.js.
+*   [ ] **Map Integration:** diverse location usage.
+*   [ ] **Image Upload:** Upload images directly to cloud storage (Cloudinary/AWS).
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! If you'd like to improve this project:
-1.  Fork the repo.
-2.  Create a feature branch (`git checkout -b feature/NewFeature`).
-3.  Commit your changes (`git commit -m 'Add some NewFeature'`).
-4.  Push to the branch (`git push origin feature/NewFeature`).
+Contributions are welcome!
+1.  Fork the project.
+2.  Create your feature branch (`git checkout -b feature/AmazingFeature`).
+3.  Commit your changes (`git commit -m 'Add some AmazingFeature'`).
+4.  Push to the branch (`git push origin feature/AmazingFeature`).
 5.  Open a Pull Request.
 
 ---
 
-
+<div align="center">
+  <sub>Built with ❤️ by [Your Name]</sub>
+</div>

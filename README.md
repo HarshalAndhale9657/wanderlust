@@ -1,125 +1,55 @@
-# 🌍 Wanderlust
+# Wanderlust
 
-<div align="center">
+A server-rendered travel/stay listings app (Express, MongoDB, EJS): browse listings, create, edit and delete them, and post reviews with ratings.
 
-  ![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
-  ![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge)
-  ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-  ![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
+Built while following Apna College's Delta full-stack course, as practice with Express routing, Mongoose models, EJS templates and Joi validation. It is not an original design.
 
-  **A full-stack AirBnB-inspired vacation rental marketplace.**
-  
-  Allows users to browse unique listings, view detailed property information, and share their experiences through reviews.
+Note: despite the repo name, this is a Node/Express/MongoDB app with server-side EJS views (no React front end).
 
-</div>
+## What it does
 
----
+- Listings: list, view, create, edit and delete (title, description, price, location, country, image URL).
+- Reviews: add a review (1-5 rating and comment) to a listing and delete it; deleting a listing also deletes its reviews (Mongoose hook).
+- Server-side validation of listing and review input with Joi; invalid input gives a 400 error page.
+- Custom error handling (`ExpressError`, async wrapper, 404 page) and Bootstrap 5 layout via `ejs-mate`.
+- `init/index.js` seeds 29 sample listings.
 
-## 📖 Overview
+## How it works
 
-**Wanderlust** is a robust web application tailored for the travel and hospitality sector. Built with the **MEN stack** (MongoDB, Express.js, Node.js) and using **EJS** for server-side rendering, it offers a seamless experience for managing property listings and reviews.
-
-## ✨ Key Features
-
-*   **🏡 Listings Management:** Create, Read, Update, and Delete (CRUD) property listings with ease.
-*   **🌟 Review System:** Users can add reviews and ratings to properties. Reviews are deleted automatically when a listing is removed.
-*   **🛡️ Data Validation:** Secure server-side validation using **Joi** to ensure data integrity.
-*   **📐 MVC Architecture:** Structured using the Model-View-Controller pattern for maintainability and scalability.
-*   **🎨 Responsive Design:** Fully responsive UI built with **Bootstrap 5**, ensuring compatibility across devices.
-*   **⚠️ Error Handling:** Comprehensive error handling with custom middleware and ExpressError wrappers.
-
----
-
-## 🛠️ Technology Stack
-
-| Category | Technology | Description |
-| :--- | :--- | :--- |
-| **Backend** | [Node.js](https://nodejs.org/) | JavaScript runtime environment. |
-| **Framework** | [Express.js](https://expressjs.com/) | Web framework for Node.js. |
-| **Database** | [MongoDB](https://www.mongodb.com/) | NoSQL database for storing listings and reviews. |
-| **ODM** | [Mongoose](https://mongoosejs.com/) | MongoDB object modeling for Node.js. |
-| **Templating** | [EJS](https://ejs.co/) | Embedded JavaScript templating for dynamic HTML. |
-| **Styling** | [Bootstrap 5](https://getbootstrap.com/) | CSS framework for responsive design. |
-
----
-
-## 🚀 Getting Started
-
-Follow these steps to set up the project locally.
-
-### Prerequisites
-
-*   **Node.js** (v14 or higher)
-*   **MongoDB** (Local instance or Atlas URI)
-
-### Installation
-
-1.  **Clone the repository**
-    ```bash
-    git clone https://github.com/yourusername/wanderlust.git
-    cd wanderlust
-    ```
-
-2.  **Install dependencies**
-    ```bash
-    npm install
-    ```
-
-3.  **Database Setup**
-    *   Ensure MongoDB is running locally on `mongodb://127.0.0.1:27017/wanderlust`.
-    *   (Optional) Seed the database with sample data:
-        ```bash
-        node init/index.js
-        ```
-        > **Note:** This will clear existing data and insert sample listings.
-
-4.  **Start the Server**
-    ```bash
-    node app.js
-    ```
-
-5.  **Visit the App**
-    Open your browser and navigate to:
-    `http://localhost:8080/listings`
-
----
-
-## 📂 Project Structure
-
-```text
-Wanderlust/
-├── init/               # Database seeding scripts
-├── models/             # Mongoose schemas (Listing, Review)
-├── public/             # Static assets (CSS, Images)
-├── routes/             # Express routes (listings, reviews)
-├── utils/              # Utilities (ExpressError, wrapAsync)
-├── views/              # EJS templates and layouts
-├── app.js              # Main application entry point
-├── package.json        # Project metadata and dependencies
-└── .gitignore          # Git ignored files
+```mermaid
+flowchart LR
+  B[Browser] --> E[Express app.js]
+  E --> L[routes/listing.js]
+  E --> R[routes/review.js]
+  L --> M[(MongoDB via Mongoose)]
+  R --> M
+  E --> V[EJS views]
 ```
 
----
+## Quickstart
 
-## 🔮 Roadmap
+Requires Node.js 18+ (Express 5) and a MongoDB server on `mongodb://127.0.0.1:27017`. The database name and port are hard-coded (`wanderlust`, `8080`); no environment variables are used.
 
-*   [ ] **User Authentication:** Sign up/Login functionality using Passport.js.
-*   [ ] **Map Integration:** diverse location usage.
-*   [ ] **Image Upload:** Upload images directly to cloud storage (Cloudinary/AWS).
+```bash
+npm install
+node init/index.js     # optional: wipes the listings collection and inserts sample data (stop with Ctrl+C when it logs "data was initializes")
+node app.js            # then open http://localhost:8080/listings
+```
 
----
+`classroom/` is a separate scratch server from the course (cookies and basic routes), not part of the app.
 
-## 🤝 Contributing
+## Tech stack
 
-Contributions are welcome!
-1.  Fork the project.
-2.  Create your feature branch (`git checkout -b feature/AmazingFeature`).
-3.  Commit your changes (`git commit -m 'Add some AmazingFeature'`).
-4.  Push to the branch (`git push origin feature/AmazingFeature`).
-5.  Open a Pull Request.
+Node.js, Express 5, MongoDB, Mongoose, EJS and ejs-mate, Joi, method-override, Bootstrap 5.
 
----
+## Limitations
 
-<div align="center">
-  <sub>Built with ❤️ by [Your Name]</sub>
-</div>
+- No user accounts or login: anyone can create, edit or delete any listing or review.
+- Images are a URL string only; there is no upload.
+- No tests, no pagination, no map, no authorisation checks, and the Mongo URL is hard-coded.
+- The edit form pre-fills the image field with the whole image object rather than its URL.
+- `classroom/server.js` uses a placeholder cookie secret from the course exercise.
+
+## License
+
+No licence is specified. Because this follows a course, check the course terms before reuse.

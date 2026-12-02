@@ -2,9 +2,7 @@
 
 A server-rendered travel/stay listings app (Express, MongoDB, EJS): browse listings, create, edit and delete them, and post reviews with ratings.
 
-Built while following Apna College's Delta full-stack course, as practice with Express routing, Mongoose models, EJS templates and Joi validation. It is not an original design.
-
-Note: despite the repo name, this is a Node/Express/MongoDB app with server-side EJS views (no React front end).
+Built while following Apna College's Delta full-stack course, as practice with Express routing, Mongoose models, EJS templates and Joi validation.
 
 ## What it does
 
@@ -47,8 +45,6 @@ Node.js, Express 5, MongoDB, Mongoose, EJS and ejs-mate, Joi, method-override, B
 - No user accounts or login: anyone can create, edit or delete any listing or review.
 - Images are a URL string only; there is no upload.
 - No tests, no pagination, no map, no authorisation checks, and the Mongo URL is hard-coded.
-- The edit form pre-fills the image field with the whole image object rather than its URL.
-- `classroom/server.js` uses a placeholder cookie secret from the course exercise.
 
 ## License
 
